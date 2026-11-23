@@ -6,7 +6,7 @@
 
 ### Data used           : 1) RangeX_clean_BiomassSeedling_2023_2024.csv, RangeX_clean_BiomassDryweight_2023.csv, RangeX_clean_YearlySize_2021_2023_CHE.csv,
 ###                       RangeX_clean_InitialSize_2021.csv, Seeds/RangeX_clean_SeedTraits_2022.csv
-###                       2) RangeX_clean_EnvHOBO_2021_2023_CHE.csv, RangeX_clean_EnvTMS4_2021_2023_CHE.csv, 2023_CAPHE_CleanData_20240211.csv, terra_final.tif,
+###                       2) RangeX_clean_EnvHOBO_2021_2023_CHE.csv, RangeX_clean_EnvTMS4_2021_2023_CHE.csv, 2023_CAPHE_CleanData_20240211.csv,
 ###                       DEM.tif, study_region_2024.shp, study_region.shp
 ### Date last modified  : 27.10.2025
 ### Purpose             : 1) Create allometric models to calculate biomass for all focal individuals over time. Same for seedlings and initial size. Calculate number of seeds.
@@ -746,7 +746,7 @@ library(terra)
 library(rnaturalearth)
 library(sf)
 library(lwgeom) # smooth europe outline
-library(rnaturalearth)
+library(rnaturalearthdata)
 library(smoothr)
 
 # small functions
@@ -778,26 +778,9 @@ dat_tms4 <- read_csv("data/raw/RangeX_clean_EnvTMS4_2021_2023_CHE.csv")  # clean
 dat_height <- read_csv("data/raw/RangeX_clean_VegHeight_2023_CHE.csv")
 
 # load Caphe data
-#dat_caphe <- read_csv("/Users/eviseli/Desktop/other projects/Caphe/2024_CAPHE_CleanData_20250306.csv")
-#dat_caphe <- read_csv("data/raw/2024_CAPHE_CleanData_20250306.csv") # this data is not freely available (data used before 20.09.2026)
 dat_caphe <- read_csv("data/raw/2025_CAPHE_CleanData_20251227.csv") # this data is not freely available (new data after 20.09.2026, as published in paper by Mikko Tiusanen)
 dat_alti <- read_csv("data/raw/SpeciesAltitudes.csv") # Caphe altitudes provided by Mikko Tiusanen on 21.03.2024
 
-
-# load macroclimate data (not provided --> )
-dat_clim <- terra::rast("/Volumes/ExtDesktop/Downloaded_Data/TerraClimate/terra_final.tif")
-dat_clim_int <- terra::rast("/Volumes/ExtDesktop/Downloaded_Data/TerraClimate/terra_final_integrated.tif")
-calanda_1 <- st_read("data/raw/study_region_2024.shp") # shapefile of study region 2024 (received from Billur Jan 2025)
-calanda_2 <- st_read("data/raw/study_region.shp") # shapefile of study region 2023 (received from Billur Jan 2025)
-
-calanda_1 <- st_read("/Volumes/ExtDesktop/Downloaded_Data/for_Evelin/data/mask/study_region_2024.shp") # shapefile of study region 2024 (received from Billur Jan 2025)
-calanda_2 <- st_read("/Volumes/ExtDesktop/Downloaded_Data/for_Evelin/data/mask/study_region.shp") # shapefile of study region 2023 (received from Billur Jan 2025)
-
-dem <- rast("/Volumes/ExtDesktop/Downloaded_Data/for_Evelin/data/topography/DEM.tif") # altitudes compiled by Billur from https://earthexplorer.usgs.gov/ (received Jan 2025)
-
-# NOTE: The climate data is 1x1 km resolution of mean annual temperature. It is based on downscaled TerraClimate data, with the downscaling based on CHELSAcruts min and max
-# temperatures between 2000 - 2016. Downscaling was done using the factor change methodology and using the metods described in Iseli et al. (2025),  https://doi.org/10.1111/1365-2745.70114
-# The integrated data is the running mean over 5 years to smooth out yearly variation.
 
 # Topography and Caphe data are not included in the githib repository. See "Data availability" for more information.
 
@@ -851,39 +834,6 @@ daily_sun_min <- dat_hobo2 %>%
   ungroup() %>%
   mutate(site_warm = paste(site, treat_warm, sep = "."))
 
-# calculate mean per day, but combined over years
-daily_sun_mean_yearly <- dat_hobo2 %>%
-  mutate(date_day = format(as.Date(date), "%m-%d")) %>%
-  group_by(site, treat_comp, treat_warm, date_day) %>%
-  summarize(daily_sun_mean_yearly = mean(temperature)) %>%
-  ungroup() %>%
-  mutate(site_warm = paste(site, treat_warm, sep = "."))
-
-# calculate minimum per day, but combined over years
-daily_sun_min_yearly <- dat_hobo2 %>%
-  mutate(date_day = format(as.Date(date), "%m-%d")) %>%
-  group_by(site, treat_comp, treat_warm, date_day) %>%
-  summarize(daily_sun_min_yearly = min(temperature)) %>%
-  ungroup() %>%
-  mutate(site_warm = paste(site, treat_warm, sep = "."))
-
-# daily mean per day, preserving the actual dates and years
-daily_sun_mean_all_years <- dat_hobo2 %>%
-  group_by(site, treat_comp, treat_warm, date) %>%
-  summarize(
-    daily_sun_mean = mean(temperature, na.rm = TRUE),
-    .groups = "drop"
-  ) %>%
-  mutate(site_warm = paste(site, treat_warm, sep = "."))
-
-# daily minimum per day, preserving the actual dates and years
-daily_sun_min_all_years <- dat_hobo2 %>%
-  group_by(site, treat_comp, treat_warm, date) %>%
-  summarize(
-    daily_sun_min = min(temperature, na.rm = TRUE),
-    .groups = "drop"
-  ) %>%
-  mutate(site_warm = paste(site, treat_warm, sep = "."))
 
 # calculate difference between warmed and not warmed at high site
 daily_sun_mean_diff <- daily_sun_mean %>%
@@ -1101,16 +1051,6 @@ no_loggers <- dat_tms4 %>%
 
 ### HOBO
 
-# daily mean for different treatments (only 1 year)
-daily_sun_mean_yearly$date_day <- as.Date(daily_sun_mean_yearly$date_day, format = "%m-%d")
-daily_sun_mean_yearly_plot <- daily_sun_mean_yearly %>%
-  filter(format(date_day, "%m-%d") >= "05-01" & format(date_day, "%m-%d") <= "10-01")
-
-# daily minimum for different treatments (only 1 year)
-daily_sun_min_yearly$date_day <- as.Date(daily_sun_min_yearly$date_day, format = "%m-%d")
-daily_sun_min_yearly_plot <- daily_sun_min_yearly %>%
-  filter(format(date_day, "%m-%d") > "05-01" & format(date_day, "%m-%d") < "10-01")
-
 # daily mean for all years (May–October), plus creating continuous plotting date with October - May directly one after the other
 daily_sun_mean_all_years_plot <- daily_sun_mean %>%
   filter(format(date, "%m-%d") >= "05-01" &
@@ -1145,125 +1085,12 @@ month_labels <- rep(c("May", "Jun", "Jul", "Aug", "Sep"),times = length(years))
 
 year_labels <- rep(years, each = 5)
 
-# FIGURE S3 - MEAN
-#png("plots/FigS_EnvDat_mean_20261026.png", width = 17, height = 17, units="cm", res=800)
-
-p_mean <- ggplot(dat = daily_sun_mean_yearly_plot, aes(x = date_day, y = daily_sun_mean_yearly, col = site_warm, linetype = treat_comp, group = treat_comp)) +
-  #geom_point()
-  geom_line() +
-  labs(x = "Month", y = "Mean Daytime Temperature") + 
-  theme(panel.border = element_blank(), panel.grid.major = element_blank(), panel.grid.minor = element_blank(), 
-        panel.background = element_blank(), axis.line = element_line(colour = "black")) +
-  theme_bw() +
-  #facet_wrap(~site, scales = "free") +
-  theme(plot.title = element_text(hjust = 0.5)) +
-  theme(legend.text = element_text(face="italic", size = 12),
-        axis.title = element_text(face = "bold", size = 14),
-        axis.text = element_text(size = 12),
-        legend.title = element_blank(),
-        legend.position = "bottom",
-        strip.background = element_blank(),
-        strip.text = element_text(size = 12)) +
-  #stat_summary(aes(group=focalorigin), fun=mean, geom="line", size = 3)
-  scale_colour_manual(values=c("#4D531B", "#4D531B", "#244B71"),
-                      #breaks = c("#4D531B", "#244B71"),
-                      labels = c("beyond-range site", "beyond-range site", "within-range site")) +
-  scale_linetype_manual(labels = c("bare soil",
-                                   "vegetation"),
-                        values = c("solid", "longdash")) +
-  scale_x_date(breaks = seq(from = min(daily_sun_mean_yearly$date_day), to = max(daily_sun_mean_yearly$date_day), by = "1 month"),  # Set breaks for every month
-               labels = scales::date_format("%b")) +
-  guides(colour = "none") +
-  scale_linetype_manual(labels = c("bare soil", "vegetation"),values = c("solid", "longdash")) +
-  facet_wrap(~ site, labeller = labeller(site = c("hi" = "beyond-range site", "lo" = "within-range site")), nrow = 2, strip.position = "right") +
-  geom_text(data = panel_labels, aes(x = -Inf, y = Inf, label = label), inherit.aes = FALSE, hjust = -0.3, vjust = 1.3, fontface = "bold", size = 7)
-
-#dev.off()
-
-
-# legend
-hobo_with_legend <- ggplot(dat = daily_sun_mean_yearly_plot, aes(x = date_day, y = daily_sun_mean_yearly, col = site_warm, linetype = treat_comp, group = treat_comp)) +
-  #geom_point()
-  geom_line(linewidth = 1.3) +
-  labs(x = "Month", y = "Mean Daily Temperature") + 
-  theme(panel.border = element_blank(), panel.grid.major = element_blank(), panel.grid.minor = element_blank(), 
-        panel.background = element_blank(), axis.line = element_line(colour = "black")) +
-  theme_bw() +
-  #facet_wrap(~site, scales = "free") +
-  theme(plot.title = element_text(hjust = 0.5)) +
-  theme(legend.text = element_text(face="italic", size = 12),
-        axis.title = element_text(face = "bold", size = 14),
-        axis.text = element_text(size = 12),
-        legend.title = element_blank(),
-        legend.position = "bottom",
-        strip.background = element_blank(),
-        strip.text = element_text(size = 14)) +
-  #stat_summary(aes(group=focalorigin), fun=mean, geom="line", size = 3)
-  scale_colour_manual(values=c("#4D531B", "#4D531B", "#244B71"),
-                      #breaks = c("#4D531B", "#244B71"),
-                      labels = c("beyond-range site", "beyond-range site", "within-range site")) +
-  scale_linetype_manual(labels = c("bare soil",
-                                   "vegetation"),
-                        values = c("solid", "dotted")) +
-  scale_x_date(breaks = seq(from = min(daily_sun_mean_yearly$date_day), to = max(daily_sun_mean_yearly$date_day), by = "1 month"),  # Set breaks for every month
-               labels = scales::date_format("%b")) +
-  #guides(linetype = "none", colour = "none") +
-  facet_wrap(~ site, labeller = labeller(site = c("hi" = "beyond-range site", "lo" = "within-range site")), nrow = 2)
-
-
-legend <- g_legend(hobo_with_legend)
-
-ggsave("plots/FigS_EnvDat_legend_20260906.png", legend, width = 9, height = 1, dpi = 300)
-
-# FIGURE S3 - MINIMUM
-
-#png("plots/FigS_EnvDat_min_20261026.png", width = 17, height = 17, units="cm", res=800)
-
-p_min <- ggplot(dat = daily_sun_min_yearly_plot, aes(x = date_day, y = daily_sun_min_yearly, col = site_warm, linetype = treat_comp, group = treat_comp)) +
-  #geom_point()
-  geom_line() +
-  labs(x = "Month", y = "Minimum Daytime Temperature") +
-  theme(panel.border = element_blank(), panel.grid.major = element_blank(), panel.grid.minor = element_blank(),
-        panel.background = element_blank(), axis.line = element_line(colour = "black")) +
-  theme_bw() +
-  #facet_wrap(~site, scales = "free") +
-  theme(plot.title = element_text(hjust = 0.5)) +
-  theme(legend.text = element_text(face="italic", size = 12),
-        axis.title = element_text(face = "bold", size = 14),
-        axis.text = element_text(size = 12),
-        legend.title = element_blank(),
-        legend.position = "bottom",
-        strip.background = element_blank(),
-        strip.text = element_text(size = 12)) +
-  #stat_summary(aes(group=focalorigin), fun=mean, geom="line", size = 3)
-  scale_colour_manual(values=c("#4D531B", "#4D531B", "#244B71"),
-                      #breaks = c("#4D531B", "#244B71"),
-                      labels = c("beyond-range site", "beyond-range site", "within-range site")) +
-  scale_linetype_manual(labels = c("bare soil",
-                                   "vegetation"),
-                        values = c("solid", "longdash")) +
-  scale_x_date(breaks = seq(from = min(daily_sun_min_yearly$date_day), to = max(daily_sun_min_yearly$date_day), by = "1 month"),  # Set breaks for every month
-               labels = scales::date_format("%b")) +
-  guides(colour = "none") +
-  scale_linetype_manual(labels = c("bare soil", "vegetation"),values = c("solid", "longdash")) +
-  facet_wrap(~ site, labeller = labeller(site = c("hi" = "beyond-range site", "lo" = "within-range site")), nrow = 2, strip.position = "right") +
-  geom_text(data = panel_labels_min, aes(x = -Inf, y = Inf, label = label), inherit.aes = FALSE, hjust = -0.3, vjust = 1.3, fontface = "bold", size = 7)
-
-#dev.off()
-
-# FIGURE S3 - COMBINED, combined years
-
-library(patchwork)
-
-fig_s3 <- p_mean | p_min
-
-ggsave("plots/FigS_EnvDat_four_panel_20261026.png", plot = fig_s3, width = 27, height = 17, units = "cm", dpi = 800)
 
 # FIGURE S3 - MEAN, all three years consecutively
-png("plots/FigS_EnvDat_mean_all_years_20261026.png", width = 27, height = 17, units = "cm", res = 800)
+png("plots/FigS_EnvDat_mean_all_years_20261123.png", width = 27, height = 17, units = "cm", res = 800)
 
-ggplot(data = daily_sun_mean_all_years_plot, aes(x = plot_date, y = daily_sun_mean, col = site_warm, linetype = treat_comp, group = interaction(site_warm, treat_comp, year))) +
-  geom_line() +
+ggplot(data = daily_sun_mean_all_years_plot[daily_sun_mean_all_years_plot$treat_warm == "ambi",], aes(x = plot_date, y = daily_sun_mean, col = interaction(site, treat_comp), group = interaction(site_warm, treat_comp, year))) +
+  geom_line(linewidth = 0.8) +
   geom_vline(xintercept = as.numeric(daily_sun_mean_all_years_plot %>%
                                        distinct(year, plot_date) %>%
                                        group_by(year) %>%
@@ -1289,14 +1116,18 @@ ggplot(data = daily_sun_mean_all_years_plot, aes(x = plot_date, y = daily_sun_me
         legend.position = "bottom",
         strip.background = element_blank(),
         strip.text = element_text(size = 12)) +
-  scale_colour_manual(values = c("#4D531B", "#4D531B", "#244B71"),
-                      labels = c("beyond-range site", "beyond-range site", "within-range site")) +
-  scale_linetype_manual(labels = c("bare soil", "vegetation"), values = c("solid", "longdash")) +
+  scale_colour_manual(name = NULL, 
+                      breaks = c("hi.bare", "hi.vege", "lo.bare", "lo.vege"),
+                      values = c("hi.bare" = "#7ba491", "hi.vege" = "#3b5549", "lo.bare" = "#f15b4c", "lo.vege" = "#93180b"),
+                      labels = c( "hi.bare" = "Above-range: w/o neighbours", "hi.vege" = "Above-range: with neighbours", "lo.bare" = "Within-range: w/o neighbours", "lo.vege" = "Within-range: with neighbours")) +
+  #scale_colour_manual(values = c("#5B7D6D", "#5B7D6D", "#C23A2C"),
+  #                    labels = c("beyond-range site", "beyond-range site", "within-range site")) +
+  #scale_linetype_manual(labels = c("bare soil", "vegetation"), values = c("solid", "longdash")) +
   #scale_x_date(breaks = seq(from = min(daily_sun_mean_all_years_plot$plot_date), to = max(daily_sun_mean_all_years_plot$plot_date), by = "1 month"),
   #             labels = function(x) {paste0(format(x, "%b"),"\n", min(lubridate::year(daily_sun_mean_all_years_plot$date)) + floor(as.numeric(x - as.Date("2000-05-01")) / 154))}) +
   scale_x_date(breaks = month_breaks,
                labels = paste0(month_labels, "\n", year_labels)) +
-  guides(colour = "none") +
+  #guides(colour = "none") +
   facet_wrap(~ site, labeller = labeller(site = c("hi" = "beyond-range site", "lo" = "within-range site")), nrow = 2, strip.position = "right") +
   geom_text(data = panel_labels, aes(x = -Inf, y = Inf, label = label), 
             inherit.aes = FALSE, 
@@ -1305,14 +1136,15 @@ ggplot(data = daily_sun_mean_all_years_plot, aes(x = plot_date, y = daily_sun_me
             fontface = "bold", 
             size = 7)
 
-#dev.off()
+dev.off()
+
 
 # FIGURE S3 - MINIMUM, all three years consecutively
-png("plots/FigS_EnvDat_min_all_years_20261026.png",
+png("plots/FigS_EnvDat_min_all_years_20261123.png",
     width = 27, height = 17, units = "cm", res = 800)
 
-ggplot(data = daily_sun_min_all_years_plot, aes(x = plot_date, y = daily_sun_min, col = site_warm, linetype = treat_comp, group = interaction(site_warm, treat_comp, year))) +
-  geom_line() +
+ggplot(data = daily_sun_min_all_years_plot[daily_sun_min_all_years_plot$treat_warm == "ambi",], aes(x = plot_date, y = daily_sun_min, col = interaction(site, treat_comp), group = interaction(site_warm, treat_comp, year))) +
+  geom_line(linewidth = 0.8) +
   geom_vline(xintercept = as.numeric(daily_sun_min_all_years_plot %>%
                                        distinct(year, plot_date) %>%
                                        group_by(year) %>%
@@ -1338,16 +1170,20 @@ ggplot(data = daily_sun_min_all_years_plot, aes(x = plot_date, y = daily_sun_min
         legend.position = "bottom",
         strip.background = element_blank(),
         strip.text = element_text(size = 12)) +
-  scale_colour_manual(values = c("#4D531B", "#4D531B", "#244B71"),
-                      labels = c("beyond-range site", "beyond-range site", "within-range site")) +
-  scale_linetype_manual(labels = c("bare soil", "vegetation"), values = c("solid", "longdash")) +
+  scale_colour_manual(name = NULL, 
+                      breaks = c("hi.bare", "hi.vege", "lo.bare", "lo.vege"),
+                      values = c("hi.bare" = "#7ba491", "hi.vege" = "#3b5549", "lo.bare" = "#f15b4c", "lo.vege" = "#93180b"),
+                      labels = c( "hi.bare" = "Above-range: w/o neighbours", "hi.vege" = "Above-range: with neighbours", "lo.bare" = "Within-range: w/o neighbours", "lo.vege" = "Within-range: with neighbours")) +
+  #scale_colour_manual(values = c("#5B7D6D", "#5B7D6D", "#C23A2C"),
+  #                    labels = c("beyond-range site", "beyond-range site", "within-range site")) +
+  #scale_linetype_manual(labels = c("bare soil", "vegetation"), values = c("solid", "longdash")) +
   #scale_x_date(breaks = seq(from = min(daily_sun_mean_all_years_plot$plot_date), to = max(daily_sun_mean_all_years_plot$plot_date), by = "1 month"),
   #             labels = function(x) {paste0(format(x, "%b"),"\n", min(lubridate::year(daily_sun_mean_all_years_plot$date)) + floor(as.numeric(x - as.Date("2000-05-01")) / 154))}) +
   scale_x_date(breaks = month_breaks,
                labels = paste0(month_labels, "\n", year_labels)) +
-  guides(colour = "none") +
+  #guides(colour = "none") +
   facet_wrap(~ site, labeller = labeller(site = c("hi" = "beyond-range site", "lo" = "within-range site")), nrow = 2, strip.position = "right") +
-  geom_text(data = panel_labels, aes(x = -Inf, y = Inf, label = label), 
+  geom_text(data = panel_labels_min, aes(x = -Inf, y = Inf, label = label), 
             inherit.aes = FALSE, 
             hjust = -0.3, 
             vjust = 1.3, 
@@ -1442,131 +1278,6 @@ min(dat_caphe$altitude_max, na.rm = TRUE)
 max(dat_caphe$altitude_max, na.rm = TRUE)
 
 
-# ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-# MACROCLIMATE  ----
-# ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-
-### prepare the data -----------------------------------------------------------
-
-# some infos
-names(dat_clim)
-
-names(dat_clim_int)
-
-# get Calanda limits
-calanda_1 <- st_transform(calanda_1, crs = "EPSG:4326")
-calanda_2 <- st_transform(calanda_2, crs = "EPSG:4326")
-
-common_cols <- intersect(names(calanda_1), names(calanda_2))
-calanda_1 <- calanda_1[, common_cols]
-calanda_2 <- calanda_2[, common_cols]
-calanda_combined <- rbind(calanda_1, calanda_2)
-calanda_dissolved <- st_union(calanda_combined)
-calanda_mask <- st_cast(st_make_valid(calanda_dissolved), "POLYGON")
-plot(st_geometry(calanda_mask), border = "black", lwd = 2, main = "Merged Polygon without Internal Lines")
-
-# get climate data and reproject
-cropped_clim <- crop(dat_clim, ext(vect(calanda_mask))) # yearly values
-cropped_clim_df <- 
-  as.data.frame(cropped_clim, xy = TRUE, na.rm = TRUE) %>%
-  pivot_longer(cols = mean_1995:mean_2021) %>%
-  mutate(year = as.integer(str_extract(name, "\\d{4}")))
-cropped_clim_int <- crop(dat_clim_int, ext(vect(calanda_mask))) # integrated values
-cropped_clim_int_df <- 
-  as.data.frame(cropped_clim_int, xy = TRUE, na.rm = TRUE) %>%
-  pivot_longer(cols = Y_2000_5_mean:Y_2021_5_mean) %>%
-  mutate(year = str_extract(name, "_\\d{4}_"),
-         year = as.integer(str_extract(year, "\\d{4}")))
-
-
-# prepare altitude file (make it coarser to match the climate data)
-cropped_dem <- crop(dem, ext(vect(calanda_mask)))
-cropped_dem_df <- 
-  as.data.frame(cropped_dem, xy = TRUE, na.rm = TRUE)
-# apply a focal mean filter with a window size of 3x3
-smoothed_dem <- terra::focal(cropped_dem, w = matrix(1, 5, 5), fun = mean, na.rm = TRUE)
-agg_dem <- aggregate(cropped_dem, fact = 100, fun = mean)
-
-# get altitudes
-# convert cropped_clim_df to a SpatVector for extraction
-clim_coords <- vect(cropped_clim_df[, c("x", "y")], geom = c("x", "y"))
-clim_coords_int <- vect(cropped_clim_int_df[, c("x", "y")], geom = c("x", "y"))
-
-# extract the elevation values for each climate pixel
-elevation_values <- extract(cropped_dem, clim_coords)
-elevation_values_int <- extract(cropped_dem, clim_coords_int)
-
-# add the elevations back on
-#cropped_clim_df$elevation <- elevation_values$focal_mean
-cropped_clim_df$elevation <- elevation_values$n43_e004_1arc_v3
-cropped_clim_int_df$elevation <- elevation_values_int$n43_e004_1arc_v3
-
-unique(cropped_clim_df$elevation)
-
-### model ----------------------------------------------------------------------
-
-# 1) model 2021 separately
-mat_2021_df <- cropped_clim_int_df %>%
-  filter(year == 2021)
-
-# fit linear model
-model_2021 <- lm(value ~ elevation, data = mat_2021_df)
-summary(model_2021)
-
-# predict the MAT (temperature) at 2000 masl
-predicted_temp_2021 <- predict(model_2021, newdata = data.frame(elevation = 2000))
-predicted_temp_2021 # temp. at 2000 masl in 2021
-
-# predict the MAT (temperature) at 1391 masl (highest occurrence of broere)
-predicted_temp_2021_broere <- predict(model_2021, newdata = data.frame(elevation = 1391))
-predicted_temp_2021_broere
-
-# predict the MAT (temperature) at all highest occurrences of all species
-max_elev <- dat_quant$max_elev
-predicted_temp_2021_maxelev <- predict(model_2021, newdata = data.frame(elevation = max_elev))
-mean(predicted_temp_2021_maxelev)
-sd(predicted_temp_2021_maxelev)
-
-# calculate difference between temp. at 2000 masl and temp at other elevations, re-arrange species
-dat_quant <- dat_quant %>%
-  mutate(predicted_temp = predict(model_2021, newdata = data.frame(elevation = dat_quant$max_elev)),
-         temp_diff = predicted_temp - predicted_temp_2021,
-         species_ordered = factor(species, levels = c("silvul", "medlup", "plamed", "brapin", "hypper", "scacol",
-                                                      "cenjac", "salpra", "daucar", "broere")))
-
-mean(dat_quant$temp_diff)
-sd(dat_quant$temp_diff)
-max(dat_quant$temp_diff)
-min(dat_quant$temp_diff)
-
-# 2) model with interactions for all years
-
-# center elevation at 2000 m so intercepts is directly the MAT at 2000 masl
-cropped_clim_int_df_centered <- cropped_clim_int_df %>%
-  mutate(year = factor(year),
-         elev_c = elevation - 2000)
-
-# pooled model: per-year intercepts and per-year slopes
-mod_all <- lm(value ~ elev_c * year, data = cropped_clim_int_df_centered)
-
-# predict MATs at 2000 masl at in different years
-pred_values <- tibble(elev_c = 0, # 2000 m
-                      year   = factor(c(2000:2021), levels = levels(cropped_clim_int_df_centered$year))) 
-
-pred_values <- bind_cols(pred_values, as.data.frame(predict(mod_all, newdata = pred_values, interval = "confidence"))) %>%
-  transmute(year = as.integer(as.character(year)), mat_hat = fit, ci_low = lwr, ci_high = upr)
-
-ggplot(data = pred_values, aes(x = year, y = mat_hat)) +
-  geom_point()
-
-# post-2010 linear trend (°C/decade)
-trend_2010p <- lm(mat_hat ~ year, data = filter(pred_values, year >= 2010))
-slope_decade <- coef(trend_2010p)["year"] * 10
-ci_decade    <- confint(trend_2010p)["year", ] * 10
-slope_decade; ci_decade  # headline number + 95% CI
-
-
 ### plot -----------------------------------------------------------------------
 
 ### PLOT RANGE FOCALS (FIGURE 1)
@@ -1578,10 +1289,14 @@ label_data <- no_occ %>%
   mutate(y_position = 420, 
          label = paste(count))
 
+# rearraneg species
 sp_order <- c("daucar", "cenjac", "medlup", "hypper", "broere", "plamed", "salpra", "scacol", "silvul", "brapin")
 dat_quant$species <- factor(dat_quant$species, levels = sp_order)
 
-png("plots/Fig1_focals_angle_20261010.png", width = 15, height = 10, units="cm", res=800) # wide: 20, not wide: 13
+dat_quant <- dat_quant %>%
+  mutate(species_ordered = factor(species, levels = c("silvul", "medlup", "plamed", "brapin", "hypper", "scacol", "cenjac", "salpra", "daucar", "broere")))
+
+png("plots/Fig1_focals_angle_20261123.png", width = 15, height = 10, units="cm", res=800) # wide: 20, not wide: 13
 
 ggplot(data = dat_quant) +
   geom_linerange(aes(x = species, y = quant0.9_elev, ymin = quant0.1_elev, ymax = quant0.9_elev), 
@@ -1708,5 +1423,5 @@ t.test(dat_height[dat_height$site == "lo",]$veg_height,
 
 
 
-         
+
 
