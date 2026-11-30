@@ -1,0 +1,39 @@
+,parameter_shortname,parameter_description_en,parameter_group_en,parameter_granularity,parameter_decimals,parameter_datatype,parameter_unit
+1,erefaom0,Reference evaporation from FAO; monthly total,Evaporation,M,1,Float,mm/d
+2,fkl010m0,Wind speed scalar; monthly mean in m/s,Wind,M,1,Float,m/s
+3,fkl010m1,Gust peak (one second); monthly maximum in m/s,Wind,M,1,Float,m/s
+4,fu3010m0,Wind speed scalar; monthly mean in km/h,Wind,M,1,Float,km/h
+5,fu3010m1,Gust peak (one second); monthly maximum in km/h,Wind,M,1,Float,km/h
+6,gre000m0,Global radiation; monthly mean,Radiation,M,0,Integer,W/m²
+7,oli000m0,Longwave incoming radiation; monthly mean,Radiation,M,0,Integer,W/m²
+8,olo000m0,Longwave outgoing radiation; monthly mean,Radiation,M,0,Integer,W/m²
+9,osr000m0,Shortwave reflected radiation; monthly mean,Radiation,M,0,Integer,W/m²
+10,pp0qffm0,Atmospheric pressure reduced to sea level (QFF); monthly mean,Pressure,M,1,Float,hPa
+11,pp0qnhm0,Atmospheric pressure reduced to sea level according to standard atmosphere (QNH); monthly mean,Pressure,M,1,Float,hPa
+12,ppz700m0,Geopotential height of the 700 hPA level; monthly mean,Pressure,M,1,Float,gpm
+13,ppz850m0,Geopotential height of the 850 hPA level; monthly mean,Pressure,M,1,Float,gpm
+14,prestam0,Atmospheric pressure at barometric altitude (QFE); monthly mean,Pressure,M,1,Float,hPa
+15,pva200m0,Vapour pressure 2 m above ground; monthly mean,Humidity,M,1,Float,hPa
+16,rre150m0,Precipitation; monthly total,Precipitation,M,1,Float,mm
+17,rreetsm0,"Hydrologic registration (hydrologic balance, R-ETS); monthly total",Precipitation,M,1,Float,mm
+18,sre000m0,Sunshine duration; monthly total,Sunshine,M,0,Integer,min
+19,sremaxmv,Sunshine duration; relation of the monthly total to the possible maximum,Sunshine,M,0,Integer,%
+20,tnd00nm0,Frost days (minimum lower than 0 degrees C); monthly total,Temperature,M,0,Integer,No
+21,tnd00xm0,Ice days (maximum lower than 0 degrees C); monthly total,Temperature,M,0,Integer,No
+22,tnd20nm0,Tropical nights; monthly total,Temperature,M,0,Integer,No
+23,tnd25xm0,Summer days (maximum 25 degrees C or higher); monthly total,Temperature,M,0,Integer,No
+24,tnd30xm0,Heat days (maximum 30 degrees C or higher); monthly total,Temperature,M,0,Integer,No
+25,tnd35xm0,Very hot days; number of days in a month with daily maximum temperature >= 35 degree C,Temperature,M,0,Integer,No
+26,tre005m0,Air temperature at 5 cm above grass; monthly mean,Temperature,M,1,Float,°C
+27,tre005mn,Air temperature at 5 cm above grass; absolute monthly minimum,Temperature,M,1,Float,°C
+28,tre005mx,Air temperature at 5 cm above grass; absolute monthly maximum,Temperature,M,1,Float,°C
+29,tre200m0,Air temperature 2 m above ground; monthly mean,Temperature,M,1,Float,°C
+30,tre200mn,Air temperature 2 m above ground; absolute monthly minimum,Temperature,M,1,Float,°C
+31,tre200mx,Air temperature 2 m above ground; absolute monthly maximum,Temperature,M,1,Float,°C
+32,tso005m0,Soil temperature at 5 cm depth; monthly mean,Soil temperature,M,1,Float,°C
+33,tso010m0,Soil temperature at 10 cm depth; monthly mean,Soil temperature,M,1,Float,°C
+34,tso020m0,Soil temperature at 20 cm depth; monthly mean,Soil temperature,M,1,Float,°C
+35,ure200m0,Relative air humidity 2 m above ground; monthly mean,Humidity,M,1,Float,%
+36,xcd000m0,Cooling Degree Day (CDD); monthly total,Temperature,M,1,Float,°C
+37,xno000m0,Heating degrees (HGT12/20); monthly total,Temperature,M,1,Float,°C
+38,xno012m0,Heating degrees (ATD12/12); monthly total,Temperature,M,1,Float,°C
