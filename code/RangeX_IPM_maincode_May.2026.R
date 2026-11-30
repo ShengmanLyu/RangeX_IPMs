@@ -42,10 +42,8 @@ library(grid)
 library(scales) # symlog axis
 library(ggh4x)
 
-# source("code/RangeX_IPM_functions_20251027.R") # set to location of function file
-
 # Shengman added
-source("/Users/slyu1/LVSM/collaboration/Evelin/code/RangeX_IPM_functions_20251027.R") # set to location of function file
+source("/code/RangeX_IPM_functions_May.2026.R") # set to location of function file
 
 ## LOAD DATA -------------------------------------------------------------------
 
@@ -62,17 +60,17 @@ source("/Users/slyu1/LVSM/collaboration/Evelin/code/RangeX_IPM_functions_2025102
 # - RangeX_clean_SeedTraits_2022_CHE.csv: seed traits measured on focal individuals in 2022 (no. seeds per seed head, seed weight)
 
 # Shengman added
-dat_meta <- read_csv("/Users/slyu1/LVSM/collaboration/Evelin/data/Evelin/RangeX_clean_MetadataFocal_CHE.csv", na="NA")
-dat_meta_plot <- read_csv("/Users/slyu1/LVSM/collaboration/Evelin/data/Evelin/RangeX_clean_MetadataPlot_CHE.csv", na="NA") %>%
+dat_meta <- read_csv("/data/Evelin/RangeX_clean_MetadataFocal_CHE.csv", na="NA")
+dat_meta_plot <- read_csv("data/Evelin/RangeX_clean_MetadataPlot_CHE.csv", na="NA") %>%
   filter(added_focals == "wf")
 
-dat_YS <- read_csv("/Users/slyu1/LVSM/collaboration/Evelin/data/Evelin/RangeX_ready_YS_IPM.csv", na="NA")
+dat_YS <- read_csv("data/Evelin/RangeX_ready_YS_IPM.csv", na="NA")
 
-dat_germ <- read_csv("/Users/slyu1/LVSM/collaboration/Evelin/data/Evelin/RangeX_clean_RateGermination_2022_2023_CHE.csv", na="NA") # reads correctly
-dat_sticks <- read_csv("/Users/slyu1/LVSM/collaboration/Evelin/data/Evelin/RangeX_clean_SeedNoGermination_2021_2022_CHE.csv", na="NA") # reads correctly
+dat_germ <- read_csv("/data/Evelin/RangeX_clean_RateGermination_2022_2023_CHE.csv", na="NA") # reads correctly
+dat_sticks <- read_csv("/data/Evelin/RangeX_clean_SeedNoGermination_2021_2022_CHE.csv", na="NA") # reads correctly
 
-dat_seedl <- read_csv("/Users/slyu1/LVSM/collaboration/Evelin/data/Evelin/RangeX_clean_SeedlingBiomass_2023_2024_CHE.csv", na="NA") # reads correctly
-dat_IS <- read_csv("/Users/slyu1/LVSM/collaboration/Evelin/data/Evelin/RangeX_ready_IS_IPM.csv", na="NA")
+dat_seedl <- read_csv("/data/Evelin/RangeX_clean_SeedlingBiomass_2023_2024_CHE.csv", na="NA") # reads correctly
+dat_IS <- read_csv("/data/Evelin/RangeX_ready_IS_IPM.csv", na="NA")
 
 # define data type
 dat_YS <- dat_YS %>%
@@ -1366,7 +1364,7 @@ setnames(vr_long, old = c("max_biomass", "min_biomass"), new = c("U", "L"))
 vr_long <- as.data.frame(vr_long)
 
 # save vr_long
-# write_csv(vr_long, "/Users/slyu1/LVSM/collaboration/Evelin/output/Shengman/IPM_VR.long_mixed_20260816.csv")
+# write_csv(vr_long, "/output/IPM_VR.long_mixed_20260816.csv")
 
 # ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 # VRF: BOOTSTRAPPING  ----
@@ -1929,7 +1927,7 @@ dev.off()
 # VRF: VITAL RATES VS. RAW DATA  ----
 # ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 # load vital rate data
-vr_long <- read_csv("/Users/slyu1/LVSM/collaboration/Evelin/output/Shengman/IPM_VR.long_mixed_20260816.csv")
+vr_long <- read_csv("/output/IPM_VR.long_mixed_20260816.csv")
 
 ### size-dependent models ------------------------------------------------------
 
@@ -2018,7 +2016,7 @@ pred_est <- dat_germ_ready %>%
 
 ### SIZE DEPENDENT
 # survival 
-png("/Users/slyu1/LVSM/collaboration/Evelin/figures/Figure S1/a_VR_survival_nolegend_20261104.png", width = 24, height = 10, units="cm", res=800)
+png("/figures/Figure S1/a_VR_survival_nolegend_20261104.png", width = 24, height = 10, units="cm", res=800)
 
 ggplot(data = pred_surv[is.na(pred_surv$survival) == FALSE,], aes(x = size_t0_log, y = as.numeric(as.character(survival)))) +
   geom_jitter(col = "gray", position = position_jitter(height = 0.05)) +
@@ -2061,7 +2059,7 @@ surv_with_legend <- ggplot(data = pred_surv[is.na(pred_surv$survival) == FALSE,]
 legend <- g_legend(surv_with_legend)
 grid.draw(legend)
 
-ggsave("/Users/slyu1/LVSM/collaboration/Evelin/figures/Figure S1/VR_legend_2021210.png", legend, width = 7.2, height = 1, dpi = 300)
+ggsave("/figures/Figure S1/VR_legend_2021210.png", legend, width = 7.2, height = 1, dpi = 300)
   
 # growth
 png("/Users/slyu1/LVSM/collaboration/Evelin/figures/Figure S1/b_VR_growth_nolegend_20261104.png", width = 24, height = 10, units="cm", res=800)
@@ -2087,7 +2085,7 @@ ggplot(data = pred_growth[is.na(pred_growth$size_t1_log) == FALSE,], aes(x = siz
 dev.off()
 
 # flowering
-png("/Users/slyu1/LVSM/collaboration/Evelin/figures/Figure S1/c_VR_flower_nolegend_20261104.png", width = 24, height = 10, units="cm", res=800)
+png("/Figure S1/c_VR_flower_nolegend_20261104.png", width = 24, height = 10, units="cm", res=800)
 
 ggplot(data = pred_flower[is.na(pred_flower$flower_status) == FALSE,], aes(x = size_t0_log, y = as.numeric(as.character(flower_status)))) +
   geom_point(col = "gray", position = position_jitter(height = 0.05)) +
@@ -2112,7 +2110,7 @@ ggplot(data = pred_flower[is.na(pred_flower$flower_status) == FALSE,], aes(x = s
 dev.off()
 
 # seed production
-png("/Users/slyu1/LVSM/collaboration/Evelin/figures/Figure S1/d_VR_seed_nolegend_20261104.png", width = 24, height = 10, units="cm", res=800)
+png("/figures/Figure S1/d_VR_seed_nolegend_20261104.png", width = 24, height = 10, units="cm", res=800)
 
 ggplot(data = pred_seed[is.na(pred_seed$number_seeds) == FALSE,], aes(x = size_t0_log, y = log(number_seeds))) +
   geom_point(col = "gray") +
@@ -2139,7 +2137,7 @@ dev.off()
 ### SIZE INDEPENDENT
 
 # germination rate
-png("/Users/slyu1/LVSM/collaboration/Evelin/figures/Figure S1/e_VR_germination_nolegend_20261104.png", width = 24, height = 10, units="cm", res=800)
+png("/figures/Figure S1/e_VR_germination_nolegend_20261104.png", width = 24, height = 10, units="cm", res=800)
 
 ggplot(data = pred_germ[is.na(pred_germ$germ_rate) == FALSE,], aes(x = treat_combi, y = germ_rate, group = treat_combi)) +
   geom_point(col = "gray") +
@@ -2163,7 +2161,7 @@ ggplot(data = pred_germ[is.na(pred_germ$germ_rate) == FALSE,], aes(x = treat_com
 dev.off()
 
 # establishment rate
-png("/Users/slyu1/LVSM/collaboration/Evelin/figures/Figure S1/f_VR_establish_nolegend_20260924.png", width = 24, height = 10, units="cm", res=800)
+png("/figures/Figure S1/f_VR_establish_nolegend_20260924.png", width = 24, height = 10, units="cm", res=800)
 
 ggplot(data = pred_est[is.na(pred_est$establishment) == FALSE,], aes(x = treat_combi, y = establishment_plot)) +
   geom_point(col = "gray", position = position_jitter(height = 0.01)) +
@@ -2189,7 +2187,7 @@ dev.off()
 # RECRUIT SIZE DISTRIBUTION
 
 # recruit size distribution
-png("/Users/slyu1/LVSM/collaboration/Evelin/figures/Figure S1/g_VR_recruit_nolegend_20261104.png", width = 24, height = 10, units="cm", res=800)
+png("/figures/Figure S1/g_VR_recruit_nolegend_20261104.png", width = 24, height = 10, units="cm", res=800)
 
 ggplot(data = pred_recruit, aes(x = size_t0_log)) +
   geom_histogram(aes(y = ..density..), bins = 20, fill = "gray", alpha = 0.5) +
@@ -2312,7 +2310,7 @@ lambda_diff <- lambda.allcombis %>%
 
 ### Fit IPMs for average vital rates -----------------------------------------------------------
 # load vital rate parameters
-vr_long <- read_csv("/Users/slyu1/LVSM/collaboration/Evelin/output/Shengman/IPM_VR.long_mixed_20260816.csv")
+vr_long <- read_csv("/output/IPM_VR.long_mixed_20260816.csv")
 
 # unique combinations of species, site, and treatment
 sst_combinations <- vr_long %>%
@@ -2377,14 +2375,14 @@ lambda.allcombis <- data.frame(spsi_treatcombi = names(params_list), lambda = la
 # save.image("/Users/slyu1/LVSM/collaboration/Evelin/output/Shengman/IPMs_20260816.RData")
 
 # save lambdas and n0 as a data frame for paper
-write.csv(lambda.allcombis, "/Users/slyu1/LVSM/collaboration/Evelin/output/Shengman/IPM_lambdas_census1&2_20260924.csv")
+write.csv(lambda.allcombis, "/output/IPM_lambdas_census1&2_20260924.csv")
 
 # ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 # POPULATION GROWTH RATE AND ANNUAL DISPERAL FOR BOOTSTRAPPED VITAL RATES  ----
 # ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 ### load bootstrapped VR parameters -----------------------------------------------------------
 # load bootstapped VR (wide)
-bootpara_wide <- read_csv("/Users/slyu1/LVSM/collaboration/Evelin/output/Shengman/IPM_BootparaWide_mixed_20260904.csv")
+bootpara_wide <- read_csv("/output/IPM_BootparaWide_mixed_20260904.csv")
 
 ### fit IPMs, estimate lambda, and simulate annual seed dispersal -----------------------------------------------------------
 
@@ -2550,11 +2548,11 @@ life.history.traits_allcombis <- data.frame(spsi_treatcombi = names(params_list)
          method = "normal")
 
 # save life history traitsas a data frame for paper
-# write.csv(life.history.traits_allcombis, "/Users/slyu1/LVSM/collaboration/Evelin/output/Shengman/IPM_life.history.traits_20261104.csv")
+# write.csv(life.history.traits_allcombis, "output/IPM_life.history.traits_20261104.csv")
 
 ### Table S3-----------------------------------------------------------
 # load data
-life.history.traits_allcombis <- read_csv("/Users/slyu1/LVSM/collaboration/Evelin/output/Shengman/IPM_life.history.traits_20261104.csv")
+life.history.traits_allcombis <- read_csv("/output/IPM_life.history.traits_20261104.csv")
 
 # Generation time: the number of time steps required for the population to grow 
 
@@ -2584,7 +2582,7 @@ life.history.traits_allcombis %>%
 biomass_range
 
 # trait data of wild individuals
-size.wild <- read.csv("/Users/slyu1/LVSM/collaboration/Evelin/data/Calanda trait data/2025_Traits_CleanData_20260827_JA.csv", sep = ";", header = TRUE)
+size.wild <- read.csv("/data/Calanda trait data/2025_Traits_CleanData_20260827_JA.csv", sep = ";", header = TRUE)
 names(size.wild)
 
 # check for how many species we have data on the dry biomass
@@ -2691,23 +2689,23 @@ size.within.vege <- size.combined %>%
 ###### FIGURE Sx ------------------
 # save the figure
 # A
-png("/Users/slyu1/LVSM/collaboration/Evelin/figures/Fig.Sx_size.vege.above_a__20261113.png", width = 20, height = 10, units="cm", res=800)
+png("/figures/Fig.Sx_size.vege.above_a__20261113.png", width = 20, height = 10, units="cm", res=800)
 size.above.vege
 dev.off()
 
 # B
-png("/Users/slyu1/LVSM/collaboration/Evelin/figures/Fig.Sx_size.vege.within_b_20261113.png", width = 20, height = 10, units="cm", res=800)
+png("/figures/Fig.Sx_size.vege.within_b_20261113.png", width = 20, height = 10, units="cm", res=800)
 size.within.vege
 dev.off()
 
 # only keep the within-range site
-png("/Users/slyu1/LVSM/collaboration/Evelin/figures/Fig.Sx_size.vege.within.only_20261116.png", width = 20, height = 10, units="cm", res=800)
+png("/figures/Fig.Sx_size.vege.within.only_20261116.png", width = 20, height = 10, units="cm", res=800)
 size.within.vege
 dev.off()
 
 ###### Equilibrium size distributions from IPMs ------------------
 # load vital rate data
-vr_long <- read_csv("/Users/slyu1/LVSM/collaboration/Evelin/output/Shengman/IPM_VR.long_mixed_20260816.csv")
+vr_long <- read_csv("output/IPM_VR.long_mixed_20260816.csv")
 
 # unique combinations of species, site, and treatment
 sst_combinations <- vr_long %>%
@@ -2947,12 +2945,12 @@ size.low.vege
 
 # save the figure
 # A
-png("/Users/slyu1/LVSM/collaboration/Evelin/figures/Fig.Sx_size.vege.high_predicted_a__20260924.png", width = 20, height = 10, units="cm", res=800)
+png("/figures/Fig.Sx_size.vege.high_predicted_a__20260924.png", width = 20, height = 10, units="cm", res=800)
 size.hi.vege
 dev.off()
 
 # B
-png("/Users/slyu1/LVSM/collaboration/Evelin/figures/Fig.Sx_size.vege.within_predicted_b_20260924.png", width = 20, height = 10, units="cm", res=800)
+png("/figures/Fig.Sx_size.vege.within_predicted_b_20260924.png", width = 20, height = 10, units="cm", res=800)
 size.low.vege
 dev.off()
 
@@ -2965,8 +2963,8 @@ dev.off()
 # ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 ### Load computed lambdas ------------------------------------------------------
-lambda_boot <- read_csv("/Users/slyu1/LVSM/collaboration/Evelin/output/Shengman/IPM_BootstrappedLambda_20260904.csv")
-lambda_average <- read_csv("/Users/slyu1/LVSM/collaboration/Evelin/output/Shengman/IPM_lambdas_census1&2_20260924.csv")
+lambda_boot <- read_csv("/output/IPM_BootstrappedLambda_20260904.csv")
+lambda_average <- read_csv("/output/IPM_lambdas_census1&2_20260924.csv")
 
 # check how much the bootstrapped lambdas are skewed for all species (species with slightly skewed lambdas: salpra vege, brapin vege, daucar bare ambi lo)
 lambda_boot %>%
@@ -3454,7 +3452,7 @@ lo_ambi_new
 
 ## FIGURE 2: hi ambi and lo ambi ------------------------------------------------------
 # combine the plots using new setting
-cairo_pdf("/Users/slyu1/LVSM/collaboration/Evelin/figures/Fig2_ab_PGRhiambilo_original_20260924.pdf", width = 15/2.54, height = 20/2.54)
+cairo_pdf("/figures/Fig2_ab_PGRhiambilo_original_20260924.pdf", width = 15/2.54, height = 20/2.54)
 
 hi_ambi_original + 
   theme(plot.tag = element_text(face = "bold", size = 16)) +
@@ -3466,7 +3464,7 @@ hi_ambi_original +
 dev.off()
 
 # combine the plots using new setting
-cairo_pdf("/Users/slyu1/LVSM/collaboration/Evelin/figures/Fig2_ab_PGRhiambilo_new_20260924.pdf", width = 15/2.54, height = 20/2.54)
+cairo_pdf("/figures/Fig2_ab_PGRhiambilo_new_20260924.pdf", width = 15/2.54, height = 20/2.54)
 
 hi_ambi_new + 
   theme(plot.tag = element_text(face = "bold", size = 16)) +
@@ -3479,12 +3477,12 @@ dev.off()
 
 ## FIGURE S2 Panel c for: hi warm ------------------------------------------------------
 # original setting
-cairo_pdf("/Users/slyu1/LVSM/collaboration/Evelin/figures/FigS2_c_PGRhiwarm_original_20260924.pdf", width = 15/2.54, height = 10/2.54)
+cairo_pdf("/figures/FigS2_c_PGRhiwarm_original_20260924.pdf", width = 15/2.54, height = 10/2.54)
 hi_warm_original 
 dev.off()
 
 # new setting
-cairo_pdf("/Users/slyu1/LVSM/collaboration/Evelin/figures/FigS2_c_PGRhiwarm_new_20261104.pdf", width = 15/2.54, height = 10/2.54)
+cairo_pdf("/figures/FigS2_c_PGRhiwarm_new_20261104.pdf", width = 15/2.54, height = 10/2.54)
 hi_warm_new 
 dev.off()
 
@@ -3661,7 +3659,7 @@ summary(mod1)
 
 ### FIGURE S2 Panel ab for warming effects ---- 
 # original setting
-cairo_pdf("/Users/slyu1/LVSM/collaboration/Evelin/figures/FigS2_ab_PGRhiwarm&ambi_20260924.pdf", width = 15/2.54, height = 10/2.54)
+cairo_pdf("/figures/FigS2_ab_PGRhiwarm&ambi_20260924.pdf", width = 15/2.54, height = 10/2.54)
 hi_warm_ambi_original 
 dev.off()
 
@@ -3793,12 +3791,12 @@ n0_hi_ambi_new <- ggplot(data = n0_bcci_plot, aes(x = species, y = n0, col = sit
 n0_hi_ambi_new
 
 # save the graph
-png("/Users/slyu1/Downloads/Fig3_new_20261113.png",  width = 5.84, height = 4.80, units="in", res=800)
+png("/Fig3_new_20261113.png",  width = 5.84, height = 4.80, units="in", res=800)
 n0_hi_ambi_new
 dev.off()
 
 # save as PDFs
-pdf("/Users/slyu1/Downloads/Fig3_new_20261126.pdf",  width = 5.84, height = 4.80)
+pdf("/Fig3_new_20261126.pdf",  width = 5.84, height = 4.80)
 n0_hi_ambi_new
 dev.off()
 
@@ -3849,7 +3847,7 @@ seeds_lambda <- lambda_average %>%
 
 seeds_lambda
 
-png("/Users/slyu1/Downloads/Fig_seed.numer_lambda_20261119.png",  width = 5, height = 4.9, units="in", res=800)
+png("/Fig_seed.numer_lambda_20261119.png",  width = 5, height = 4.9, units="in", res=800)
 seeds_lambda
 dev.off()
 
@@ -3885,7 +3883,7 @@ lambda_boot %>%
 # +++++++++++++++++++++++++++++++++++++++
 ### Fit IPMs for average vital rates -----------------------------------------------------------
 # load vital rate parameters
-vr_long <- read_csv("/Users/slyu1/LVSM/collaboration/Evelin/output/Shengman/IPM_VR.long_mixed_20260816.csv")
+vr_long <- read_csv("/output/IPM_VR.long_mixed_20260816.csv")
 
 # unique combinations of species, site, and treatment
 sst_combinations <- vr_long %>%
