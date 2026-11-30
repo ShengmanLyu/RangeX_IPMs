@@ -19,19 +19,19 @@ library(Rchelsa)
 # load downloaded data is downloaded at: https://www.meteoswiss.admin.ch/services-and-publications/applications/ext/download-data-without-coding-skills.html#lang=en&mdt=normal&sid=CHU&col=ch.meteoschweiz.ogd-smn&di=monthly&pgid=&tr=historical&hdr=
 
 # Chur data
-chur <- read_delim('/Users/slyu1/LVSM/collaboration/Evelin/data/MeteoSwiss climate data/ogd-smn_chu_m.csv', delim=";") 
+chur <- read_delim('/data/MeteoSwiss climate data/ogd-smn_chu_m.csv', delim=";") 
 
 names(chur)
 
 # Metadata: parameter abbreviations are explained in the parameter metadata
-chur.meta <- read_delim('/Users/slyu1/LVSM/collaboration/Evelin/data/MeteoSwiss climate data/ogd-smn_meta_parameters.csv', delim = ";")
+chur.meta <- read_delim('/data/MeteoSwiss climate data/ogd-smn_meta_parameters.csv', delim = ";")
 
 # parameters present in the Chur data
 chur.para <- chur.meta %>% 
   filter(parameter_shortname %in% names(chur)) %>%
   select(parameter_shortname, parameter_description_en, parameter_group_en, parameter_granularity, parameter_decimals, parameter_datatype, parameter_unit)
 
-# write.csv(chur.para, '/Users/slyu1/LVSM/collaboration/Evelin/data/MeteoSwiss climate data/Chur_parameters_Shengman_2026024.csv')
+# write.csv(chur.para, '/data/MeteoSwiss climate data/Chur_parameters_Shengman_2026024.csv')
 
 # get informaiton on MeteoSwiss Chur station (46.87057, 9.530761)
 stations <- read_delim("~/LVSM/collaboration/Evelin/data/MeteoSwiss climate data/ogd-smn_meta_stations.csv", delim = ";")
@@ -172,7 +172,7 @@ chur.climate <- chur.temp / chur.prec +
   plot_layout(heights = c(1, 1))
 
 # save the graph
-#png("/Users/slyu1/LVSM/collaboration/Evelin/figures/Fig.Sx_Chur.climate_20260924.png", width = 5, height = 5, units="in", res=800)
+#png("/figures/Fig.Sx_Chur.climate_20260924.png", width = 5, height = 5, units="in", res=800)
 chur.climate
 dev.off()
 
@@ -208,7 +208,7 @@ tas.reshape <- tas_mult %>%
          month = month(date))
 
 # save the downloaded data
-# write.csv(tas.reshape, '/Users/slyu1/LVSM/collaboration/Evelin/data/CHELSA monthly data/CHELSA_TAS_RangeX_1979-2021.csv')
+# write.csv(tas.reshape, '/CHELSA monthly data/CHELSA_TAS_RangeX_1979-2021.csv')
 
 ##### Extract monthly precipitation -------------------------
 # Define the timeframe
@@ -234,11 +234,11 @@ pr.reshape <- pr_mult %>%
          month = month(date))
 
 # save the downloaded data
-# write.csv(pr.reshape, '/Users/slyu1/LVSM/collaboration/Evelin/data/CHELSA monthly data/CHELSA_PR_RangeX_1979-2021.csv')
+# write.csv(pr.reshape, '/data/CHELSA monthly data/CHELSA_PR_RangeX_1979-2021.csv')
 
 ##### Plot Chur climate from CHELSA -------------------------
-tas.reshape <- read_csv('/Users/slyu1/LVSM/collaboration/Evelin/data/CHELSA monthly data/CHELSA_TAS_RangeX_1979-2021.csv')
-pr.reshape <- read_csv('/Users/slyu1/LVSM/collaboration/Evelin/data/CHELSA monthly data/CHELSA_PR_RangeX_1979-2021.csv')
+tas.reshape <- read_csv('/data/CHELSA monthly data/CHELSA_TAS_RangeX_1979-2021.csv')
+pr.reshape <- read_csv('/data/CHELSA monthly data/CHELSA_PR_RangeX_1979-2021.csv')
 
 # Annual mean temperature
 Chur.temp_CHELSA <- tas.reshape %>%
@@ -541,7 +541,7 @@ climate <-
 climate
 
 # save the graph
-png("/Users/slyu1/LVSM/collaboration/Evelin/figures/Fig.Sx_climate_1979-2021_20260924.png", width = 7.6, height = 6.6, units="in", res=800)
+png("/figures/Fig.Sx_climate_1979-2021_20260924.png", width = 7.6, height = 6.6, units="in", res=800)
 climate
 dev.off()
 
