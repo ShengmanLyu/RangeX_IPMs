@@ -5,6 +5,7 @@ This repository contains cleaned and reproducible code accompanying the paper:
 
 > **Competition and dispersal limitation explain lags in plant elevational range shifts**  
 > Evelin Iseli1, Shengman Lyu, Anna Hargreaves, Anne Bjorkman, Vincent Ralph Clark, Paul Kardol, Vigdis Vandvik, Shengwei Zong, Jake Alexander
+
 > Submitted to _Science_, 2026
 
 Code & repository by: Evelin Iseli, Shengman Lyu
@@ -33,14 +34,13 @@ renv::restore()
 
 Then run the scripts in this order:
 1. code/RangeX_IPM_dataprep_20251027.R
-2. code/RangeX_IPM_maincode_20251027.R
-3. code/RangeX_IPM_clustercode_20251027.R (optional --> the output of the cluster code is stored in data/derived and loaded in RangeX_IPM_maincode_20251027.R)
+2. code/RangeX_IPM_maincode_May.2026.R
+
 
 #### Note
 All intermediate IPM results can be reproduced from the included code, though some steps (e.g. model bootstrapping and full IPM fitting) are computationally intensive and were run on a cluster environment.
 
 Note that one preprocessing script (`code/RangeX_dataprep_envdat_20251027.R`, part 2) requires local environmental and species distribution datasets that are not included in this repository due to data-sharing and size restrictions. This step prepares environmental summaries but is not required to reproduce the IPM analyses or population growth rate estimates. 
-
 
 ---
 
@@ -51,6 +51,8 @@ This repository includes all code necessary to reproduce the main IPM analyses. 
 #### Included
 - Cleaned demographic and germination datasets used for IPM fitting (`data/raw/`).
 - Plots and IPM output summaries.
+- MeteoSwiss and CHELSA climate data for long-term climate trend
+- Calanda trait data used for comparing size distributions
 
 #### Excluded (too large for GitHub)
 - High-frequency environmental log data (`RangeX_clean_EnvTMS4_2021_2023_CHE.csv`, `RangeX_clean_EnvHOBO_2021_2023_CHE.csv`).
@@ -67,7 +69,7 @@ Once available, this README will be updated with permanent DOI links and instruc
 
 If you use this code, please cite:
 
-Evelin Iseli et al. (2025). RangeX Integral Projection Model Analyses.
+Evelin Iseli et al. (2026). RangeX Integral Projection Model Analyses.
 
 GitHub repository: https://github.com/EvelinIseli/RangeX_IPMs_public
 
@@ -76,7 +78,8 @@ GitHub repository: https://github.com/EvelinIseli/RangeX_IPMs_public
 ## Contact
 
 For questions or collaborations, contact:
-Evelin Iseli, evelin.iseli@bluewin.ch
+Evelin Iseli, evelin.iseli@bluewin.ch; Shengman Lyu, shengman.lyu@gmail.com
+
 
 ---
 
