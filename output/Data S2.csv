@@ -1,0 +1,81 @@
+﻿species,site,vital_rate,mod.family,N_size,fe.full,fe.lowestAICc,fe.selected,re.selected,AICc,AICc.delta
+brapin,hi,survival,binomial,234,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp + treat_warm + size_t0_log:treat_warm,size_t0_log + treat_comp + treat_warm,(1|block_ID),32.33911716,0.842469232
+brapin,hi,size_t1_log,gaussian,229,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log + treat_comp + size_t0_log:treat_comp,(1|block_ID/plot_ID_original) + (1|year),612.2255509,0
+brapin,hi,flower_status,binomial,349,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_warm + size_t0_log:treat_warm,size_t0_log + treat_warm + size_t0_log:treat_warm,(1|year),122.8295842,0
+brapin,hi,number_seeds,poisson,44,treat_warm * size_t0_log,size_t0_log + treat_warm,size_t0_log + treat_warm,(1|block_ID) + (1|year),275.1729725,0
+brapin,lo,survival,binomial,105,treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log + treat_comp,(1|block_ID),32.27078746,1.068456604
+brapin,lo,size_t1_log,gaussian,96,treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log + treat_comp + size_t0_log:treat_comp,(1|block_ID) + (1|year),290.4577256,0
+brapin,lo,flower_status,binomial,157,treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log + treat_comp + size_t0_log:treat_comp,(1|block_ID/plot_ID_original) + (1|year),47.65101189,0
+brapin,lo,number_seeds,poisson,31,treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log + treat_comp + size_t0_log:treat_comp,(1|block_ID/plot_ID_original) + (1|year),918.4442084,0
+daucar,hi,survival,binomial,199,treat_warm * treat_comp * size_t0_log,treat_comp,treat_comp,(1|block_ID/plot_ID_original) + (1|year),211.3602656,0
+daucar,hi,size_t1_log,gaussian,117,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp + treat_warm + size_t0_log:treat_comp + size_t0_log:treat_warm + treat_comp:treat_warm + size_t0_log:treat_comp:treat_warm,size_t0_log + treat_comp + treat_warm + size_t0_log:treat_comp + size_t0_log:treat_warm + treat_comp:treat_warm + size_t0_log:treat_comp:treat_warm,(1|block_ID) + (1|year),434.704442,0
+daucar,hi,flower_status,binomial,234,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log + treat_comp,(1|year),87.30835853,1.344014627
+daucar,hi,number_seeds,poisson,41,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp + treat_warm + size_t0_log:treat_comp + size_t0_log:treat_warm + treat_comp:treat_warm + size_t0_log:treat_comp:treat_warm,size_t0_log + treat_comp + treat_warm + size_t0_log:treat_comp + size_t0_log:treat_warm + treat_comp:treat_warm + size_t0_log:treat_comp:treat_warm,(1|block_ID) + (1|year),2108.925201,0
+daucar,lo,survival,binomial,86,treat_comp * size_t0_log,size_t0_log + treat_comp,size_t0_log + treat_comp,(1|year),107.3828133,0
+daucar,lo,size_t1_log,gaussian,36,treat_comp * size_t0_log,size_t0_log + treat_comp,size_t0_log + treat_comp,(1|block_ID) + (1|year),123.8973496,0
+daucar,lo,flower_status,binomial,95,treat_comp * size_t0_log,size_t0_log,size_t0_log,(1|year),44.35418484,0
+daucar,lo,number_seeds,poisson,24,treat_comp * size_t0_log,size_t0_log + treat_comp,size_t0_log + treat_comp,(1|block_ID) + (1|year),1152.438764,0
+broere,hi,survival,binomial,231,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp + treat_warm,size_t0_log + treat_comp,none,27.36624665,0.218900597
+broere,hi,size_t1_log,gaussian,228,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log + treat_comp,(1|block_ID/plot_ID_original),503.3731271,0.415472693
+broere,hi,flower_status,binomial,347,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp + treat_warm,size_t0_log + treat_comp + treat_warm,none,126.40447,0
+broere,hi,number_seeds,poisson,85,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp + treat_warm + size_t0_log:treat_comp + size_t0_log:treat_warm,size_t0_log + treat_comp + treat_warm + size_t0_log:treat_comp + size_t0_log:treat_warm,(1|block_ID),965.2610641,0
+broere,lo,survival,binomial,102,treat_comp * size_t0_log,size_t0_log + treat_comp,size_t0_log + treat_comp,(1|block_ID/plot_ID_original) + (size_t0_log|year),12.88421053,0
+broere,lo,size_t1_log,gaussian,97,treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log + treat_comp + size_t0_log:treat_comp,(1|block_ID/plot_ID_original),230.1828963,0
+broere,lo,flower_status,binomial,153,treat_comp * size_t0_log,size_t0_log + treat_comp,size_t0_log + treat_comp,none,49.32660742,0
+broere,lo,number_seeds,poisson,52,treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log + treat_comp + size_t0_log:treat_comp,(1|block_ID/plot_ID_original) + (1|year),1601.528444,0
+hypper,hi,survival,binomial,236,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp,size_t0_log + treat_comp,(1|block_ID) + (1|year),63.11090663,0
+hypper,hi,size_t1_log,gaussian,223,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp + treat_warm + size_t0_log:treat_comp + size_t0_log:treat_warm,size_t0_log + treat_comp + size_t0_log:treat_comp,(1|block_ID/plot_ID_original) + (1|year),585.8943353,0.122999737
+hypper,hi,flower_status,binomial,344,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp + treat_warm,size_t0_log + treat_comp + treat_warm,none,117.679187,0
+hypper,hi,number_seeds,poisson,83,treat_warm * treat_comp * size_t0_log - treat_warm:treat_comp,size_t0_log + treat_comp + treat_warm + size_t0_log:treat_comp + size_t0_log:treat_warm,size_t0_log + treat_comp + treat_warm + size_t0_log:treat_comp + size_t0_log:treat_warm,(1|block_ID/plot_ID_original) + (1|year),31817.60519,0
+hypper,lo,survival,binomial,117,treat_comp * size_t0_log,,1,none,17.72816579,0
+hypper,lo,size_t1_log,gaussian,113,treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log + treat_comp + size_t0_log:treat_comp,(1|block_ID/plot_ID_original) + (1|year),303.5912618,0
+hypper,lo,flower_status,binomial,175,treat_comp * size_t0_log,size_t0_log + treat_comp,size_t0_log + treat_comp,(1|block_ID) + (1|year),51.84002049,0
+hypper,lo,number_seeds,poisson,82,treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log + treat_comp + size_t0_log:treat_comp,(1|block_ID/plot_ID_original) + (1|year),95724.991,0
+scacol,hi,survival,binomial,238,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp + treat_warm + size_t0_log:treat_comp + treat_comp:treat_warm,size_t0_log + treat_comp + treat_warm + size_t0_log:treat_comp + treat_comp:treat_warm,(1|year),92.75400062,0
+scacol,hi,size_t1_log,gaussian,225,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp + treat_warm + size_t0_log:treat_comp + size_t0_log:treat_warm,size_t0_log + treat_comp + treat_warm + size_t0_log:treat_comp + size_t0_log:treat_warm,(1|block_ID/plot_ID_original) + (1|year),557.2364848,0
+scacol,hi,flower_status,binomial,345,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log,(1|year),96.72093398,0.870672318
+scacol,hi,number_seeds,poisson,129,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log + treat_comp + size_t0_log:treat_comp,(1|block_ID/plot_ID_original) + (1|year),8418.523878,0
+scacol,lo,survival,binomial,115,treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log + treat_comp + size_t0_log:treat_comp,(1|year),71.17966046,0
+scacol,lo,size_t1_log,gaussian,102,treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log + treat_comp + size_t0_log:treat_comp,(1|block_ID),279.6939728,0
+scacol,lo,flower_status,binomial,162,treat_comp * size_t0_log,size_t0_log,size_t0_log,(1|block_ID) + (1|year),25.5640665,0
+scacol,lo,number_seeds,poisson,60,treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log + treat_comp + size_t0_log:treat_comp,(1|block_ID) + (1|year),15001.51803,0
+medlup,hi,survival,binomial,178,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log + treat_comp + size_t0_log:treat_comp,(1|block_ID/plot_ID_original) + (1|year),202.1377118,0
+medlup,hi,size_t1_log,gaussian,76,treat_warm * treat_comp * size_t0_log,treat_comp,treat_comp,(1|block_ID/plot_ID_original) + (1|year),283.9067882,0
+medlup,hi,flower_status,binomial,193,treat_warm * treat_comp * size_t0_log,size_t0_log,size_t0_log,(1|year),142.3548714,0
+medlup,hi,number_seeds,poisson,82,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp + treat_warm + size_t0_log:treat_comp + size_t0_log:treat_warm + treat_comp:treat_warm + size_t0_log:treat_comp:treat_warm,size_t0_log + treat_comp + treat_warm + size_t0_log:treat_comp + size_t0_log:treat_warm + treat_comp:treat_warm + size_t0_log:treat_comp:treat_warm,(1|block_ID/plot_ID_original) + (size_t0_log|year),1654.967241,0
+medlup,lo,survival,binomial,108,treat_comp * size_t0_log,size_t0_log,size_t0_log,(1|year),103.2609897,0
+medlup,lo,size_t1_log,gaussian,61,treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log + treat_comp + size_t0_log:treat_comp,(1|block_ID/plot_ID_original) + (1|year),241.7217941,0
+medlup,lo,flower_status,binomial,119,treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log + treat_comp + size_t0_log:treat_comp,(1|block_ID) + (1|year),60.63585993,0
+medlup,lo,number_seeds,poisson,71,treat_comp * size_t0_log,size_t0_log + treat_comp,size_t0_log + treat_comp,(1|block_ID/plot_ID_original) + (size_t0_log|year),4792.568387,0
+plamed,hi,survival,binomial,239,treat_warm * treat_comp * size_t0_log,treat_comp,1,none,31.08926602,0.719164762
+plamed,hi,size_t1_log,gaussian,237,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp + treat_warm + size_t0_log:treat_comp + size_t0_log:treat_warm + treat_comp:treat_warm,size_t0_log + treat_comp + treat_warm + size_t0_log:treat_comp + size_t0_log:treat_warm + treat_comp:treat_warm,(1|block_ID/plot_ID_original) + (1|year),584.3208059,0
+plamed,hi,flower_status,binomial,357,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp,size_t0_log,(1|block_ID) + (1|year),93.05892881,1.333250248
+plamed,hi,number_seeds,poisson,85,treat_warm * treat_comp * size_t0_log - treat_warm:treat_comp,size_t0_log + treat_comp + treat_warm + size_t0_log:treat_comp + size_t0_log:treat_warm + size_t0_log:treat_comp:treat_warm,size_t0_log + treat_comp + treat_warm + size_t0_log:treat_comp + size_t0_log:treat_warm,(1|block_ID/plot_ID_original) + (1|year),2407.049342,0.693306745
+plamed,lo,survival,binomial,120,treat_comp * size_t0_log,size_t0_log,size_t0_log,(1|block_ID/plot_ID_original) + (1|year),66.71051343,0
+plamed,lo,size_t1_log,gaussian,102,treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log + treat_comp + size_t0_log:treat_comp,(1|block_ID/plot_ID_original),280.7315327,0
+plamed,lo,flower_status,binomial,161,treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log + treat_comp + size_t0_log:treat_comp,(size_t0_log|year),62.45573226,0
+plamed,lo,number_seeds,poisson,55,treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log + treat_comp + size_t0_log:treat_comp,(1|block_ID) + (size_t0_log|year),26511.2254,0
+silvul,hi,survival,binomial,229,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log + treat_comp,(1|block_ID/plot_ID_original) + (1|year),98.66510911,1.037276657
+silvul,hi,size_t1_log,gaussian,213,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp + treat_warm + size_t0_log:treat_comp + treat_comp:treat_warm,size_t0_log + treat_comp + treat_warm + treat_comp:treat_warm,(1|block_ID/plot_ID_original) + (1|year),542.3110505,0.282841446
+silvul,hi,flower_status,binomial,330,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp + treat_warm + size_t0_log:treat_comp + size_t0_log:treat_warm,size_t0_log + treat_comp + treat_warm + size_t0_log:treat_comp + size_t0_log:treat_warm,(1|block_ID) + (1|year),146.51585,0
+silvul,hi,number_seeds,poisson,113,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp + treat_warm + size_t0_log:treat_comp + size_t0_log:treat_warm + treat_comp:treat_warm,size_t0_log + treat_comp + treat_warm + size_t0_log:treat_comp + treat_comp:treat_warm,(1|block_ID/plot_ID_original) + (size_t0_log|year),43732.09409,0.504232032
+silvul,lo,survival,binomial,111,treat_comp * size_t0_log,size_t0_log + treat_comp,treat_comp,(1|block_ID) + (1|year),87.4391763,1.721240518
+silvul,lo,size_t1_log,gaussian,98,treat_comp * size_t0_log,size_t0_log + treat_comp,size_t0_log + treat_comp,(1|block_ID) + (1|year),304.487213,0
+silvul,lo,flower_status,binomial,155,treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log,(1|block_ID/plot_ID_original) + (1|year),54.08508379,0.454668692
+silvul,lo,number_seeds,poisson,63,treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log + treat_comp + size_t0_log:treat_comp,(1|block_ID) + (size_t0_log|year),69607.85403,0
+cenjac,hi,survival,binomial,236,treat_warm * treat_comp * size_t0_log,,1,(1|year),65.05828627,0
+cenjac,hi,size_t1_log,gaussian,227,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log + treat_comp + size_t0_log:treat_comp,(1|block_ID/plot_ID_original) + (1|year),679.2606121,0
+cenjac,hi,flower_status,binomial,349,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp + treat_warm + treat_comp:treat_warm,size_t0_log + treat_comp + treat_warm + treat_comp:treat_warm,(1|block_ID) + (1|year),129.5087052,0
+cenjac,hi,number_seeds,poisson,153,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp + treat_warm + size_t0_log:treat_comp + size_t0_log:treat_warm + treat_comp:treat_warm + size_t0_log:treat_comp:treat_warm,size_t0_log + treat_comp + treat_warm + size_t0_log:treat_comp + size_t0_log:treat_warm + treat_comp:treat_warm + size_t0_log:treat_comp:treat_warm,(1|block_ID) + (1|year),3640.701561,0
+cenjac,lo,survival,binomial,119,treat_comp * size_t0_log,,1,none,17.75851564,0
+cenjac,lo,size_t1_log,gaussian,118,treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log + treat_comp + size_t0_log:treat_comp,(1|year),323.3842334,0
+cenjac,lo,flower_status,binomial,178,treat_comp * size_t0_log,size_t0_log,size_t0_log,(1|year),73.03600077,0
+cenjac,lo,number_seeds,poisson,118,treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log + treat_comp + size_t0_log:treat_comp,(1|block_ID) + (size_t0_log|year),6597.817896,0
+salpra,hi,survival,binomial,238,treat_warm * treat_comp * size_t0_log,treat_warm,1,(1|block_ID) + (1|year),27.11105652,0.726849932
+salpra,hi,size_t1_log,gaussian,234,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp + treat_warm + size_t0_log:treat_warm,size_t0_log + treat_comp + treat_warm,(1|block_ID/plot_ID_original),553.2474155,1.690877274
+salpra,hi,flower_status,binomial,356,treat_warm * treat_comp * size_t0_log,size_t0_log + treat_comp,size_t0_log,(1|year),102.7939716,0.02625558
+salpra,hi,number_seeds,poisson,27,treat_warm * size_t0_log,size_t0_log + treat_warm + size_t0_log:treat_warm,size_t0_log,(1|block_ID/plot_ID_original) + (1|year),289.1575909,0.691206863
+salpra,lo,survival,binomial,118,treat_comp * size_t0_log,size_t0_log,size_t0_log,none,26.7663992,0
+salpra,lo,size_t1_log,gaussian,114,treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log + treat_comp + size_t0_log:treat_comp,none,248.4208934,0
+salpra,lo,flower_status,binomial,175,treat_comp * size_t0_log,size_t0_log + treat_comp + size_t0_log:treat_comp,size_t0_log + treat_comp + size_t0_log:treat_comp,(1|block_ID/plot_ID_original) + (1|year),30.48365171,0
+salpra,lo,number_seeds,poisson,58,size_t0_log + treat_comp,size_t0_log + treat_comp,size_t0_log + treat_comp,(1|block_ID) + (1|year),10725.15383,0
