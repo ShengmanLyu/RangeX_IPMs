@@ -71,8 +71,7 @@ If you use this code, please cite:
 
 Evelin Iseli et al. (2026). RangeX Integral Projection Model Analyses.
 
-GitHub repository: https://github.com/EvelinIseli/RangeX_IPMs_public
-
+GitHub repository: https://github.com/ShengmanLyu/RangeX_IPMs
 ---
 
 ## Contact
